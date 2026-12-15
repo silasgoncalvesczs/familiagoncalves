@@ -37,6 +37,28 @@
   fill: rgba(255, 230, 160, .25);
 }
 
+/* guirlanda: folhas ganham um leve preenchimento e as frutinhas aparecem depois do traço */
+.circulo-magico .cm-folha {
+  fill: rgba(242, 207, 124, 0);
+  transition: fill 1s 1.2s;
+}
+
+.circulo-magico.ativo .cm-folha {
+  fill: rgba(242, 207, 124, .16);
+}
+
+.circulo-magico .cm-fruta {
+  fill: #d33a48;
+  stroke: #ffd98a;
+  stroke-width: .8;
+  opacity: 0;
+  transition: opacity .8s 1.3s;
+}
+
+.circulo-magico.ativo .cm-fruta {
+  opacity: .95;
+}
+
 .circulo-magico .cm-centro {
   fill: #fff3cf;
   stroke: none;

@@ -190,7 +190,23 @@
       const a = k * Math.PI / 4 - Math.PI / 2;
       pontos.push(`<circle cx="${(Math.cos(a) * 160).toFixed(1)}" cy="${(Math.sin(a) * 160).toFixed(1)}" r="7" pathLength="1" class="cm-traco cm-no"/>`);
     }
-    const braco = "M0,-12 L0,-74 M0,-34 L-15,-49 M0,-34 L15,-49 M0,-54 L-10,-65 M0,-54 L10,-65";
+    // guirlanda de louro: em cada ponto do ramo saem duas folhas (uma para fora,
+    // outra para dentro), todas inclinadas no mesmo sentido; frutinhas vermelhas em 8 pontos
+    const RAMO = 137;
+    const folha = "M0,0 Q6,-11 0,-22 Q-6,-11 0,0 M0,-4 L0,-18";
+    const folhas = [], frutas = [];
+    for (let k = 0; k < 24; k++) {
+      for (const giro of [55, 125]) {
+        folhas.push(`<path d="${folha}" transform="rotate(${k * 15}) translate(0,${-RAMO}) rotate(${giro})" pathLength="1" class="cm-traco cm-folha"/>`);
+      }
+    }
+    for (let k = 0; k < 8; k++) {
+      const ang = k * 45 + 22.5;
+      for (const [dx, dy] of [[0, 0], [-6, 5], [6, 5]]) {
+        frutas.push(`<circle cx="${dx}" cy="${dy - RAMO}" r="3.6" transform="rotate(${ang})" class="cm-fruta"/>`);
+      }
+    }
+    const braco ="M0,-12 L0,-74 M0,-34 L-15,-49 M0,-34 L15,-49 M0,-54 L-10,-65 M0,-54 L10,-65";
     const flocos = [0, 60, 120, 180, 240, 300].map(a => `<path d="${braco}" transform="rotate(${a})" pathLength="1" class="cm-traco"/>`).join("");
     const div = document.createElement("div");
     div.className = "circulo-magico";
@@ -205,8 +221,9 @@
           <text class="cm-runas"><textPath href="#${id}" textLength="1085" lengthAdjust="spacing">${texto}</textPath></text>
         </g>
         <g class="cm-medio">
-          <rect x="-113" y="-113" width="226" height="226" pathLength="1" class="cm-traco"/>
-          <rect x="-113" y="-113" width="226" height="226" transform="rotate(45)" pathLength="1" class="cm-traco"/>
+          <circle r="${RAMO}" pathLength="1" class="cm-traco"/>
+          ${folhas.join("")}
+          ${frutas.join("")}
           <circle r="113" pathLength="1" class="cm-fino"/>
           ${pontos.join("")}
         </g>

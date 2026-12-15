@@ -3,9 +3,9 @@
 Um site para amigos e parentes deixarem mensagens de Natal para a família.
 
 - **`index.html` (público):** a pessoa escreve a mensagem. Ela é enrolada num pergaminho, selada com cera e sai voando dentro de um círculo mágico. Depois, cada pessoa vê **só as mensagens que ela mesma enviou**, e se a família já leu.
-- **`familia.html` (restrito):** a família entra com um link mágico enviado por e-mail e lê **todas** as mensagens. Cada troca de mensagem tem a transição mágica (o pergaminho vira poeira dourada e o próximo se desenrola) e toca uma música natalina. Dá para marcar como lida ou não lida, filtrar (Não lidas / Lidas / Todas), reler e apagar. Mensagens novas chegam na hora, com aviso.
+- **`familia.html` (restrito):** a família entra com e-mail e senha (ou link mágico por e-mail) e lê **todas** as mensagens. Cada troca de mensagem tem a transição mágica (o pergaminho vira poeira dourada e o próximo se desenrola) e toca uma música natalina. Dá para marcar como lida ou não lida, filtrar (Não lidas / Lidas / Todas), reler e apagar. Mensagens novas chegam na hora, com aviso.
 
-Atalhos na área da família: **← →** navegam · **L** marca/desmarca como lida · **M** liga/desliga a música.
+Atalhos na área da família: **← →** navegam · **L** marca/desmarca como lida · **M** liga/desliga a música. Na TV, dá para usar só o controle remoto (veja "Abrir na TV").
 
 ## Estrutura
 
@@ -27,6 +27,7 @@ js/
   magia.js          faíscas douradas e círculo mágico
   envio.js          lógica da página pública
   familia.js        lógica da área da família
+  tv.js             controle remoto (setas + OK) e modo TV
 assets/
   icone.svg         ícone da aba
   musicas/          seus MP3 (opcional)
@@ -45,7 +46,7 @@ No VS Code, instale a extensão **Live Preview** (Microsoft), clique com o botã
 2. **Banco e segurança:** menu *SQL Editor > New query*. Cole todo o conteúdo de [`supabase.sql`](supabase.sql), **troque `SEU_EMAIL@gmail.com` pelo seu e-mail** (e acrescente outros familiares, se quiser) e clique em **Run**.
    - Para incluir mais alguém depois: *Table Editor > familia > Insert row*, com o e-mail da pessoa.
 3. **Login dos visitantes:** *Authentication > Sign In / Providers* (ou *Settings*). Ative **Allow anonymous sign-ins**. A pessoa que envia não precisa criar conta.
-4. **Login da família:** o provedor **Email** já vem ativado. É ele que envia o link mágico.
+4. **Login da família:** o provedor **Email** já vem ativado. É ele que envia o link mágico e permite o login com senha.
 5. **Endereço do site:** *Authentication > URL Configuration*:
    - **Site URL:** `https://silasgoncalvesczs.github.io/familiagoncalves/`
    - **Redirect URLs:** adicione `https://silasgoncalvesczs.github.io/familiagoncalves/familia.html`. Para testar no computador, adicione também o endereço do Live Preview, por exemplo `http://127.0.0.1:3000/familia.html`.
@@ -73,10 +74,30 @@ Compartilhe só o primeiro link. O segundo pode até ser aberto por outras pesso
 
 ## Como a família entra
 
-1. Abra `familia.html`, digite seu e-mail e clique em **Enviar link**.
-2. Abra o e-mail **no mesmo aparelho** e clique no link. Você volta logado e fica logado nesse navegador até clicar em **Sair**.
+**Primeira vez (link por e-mail):**
 
-O plano gratuito do Supabase envia poucos e-mails por hora (cerca de 2 a 4). Se aparecer "Muitas tentativas", espere um pouco. Para um limite maior, configure um SMTP próprio em *Authentication > Emails > SMTP Settings*.
+1. Abra `familia.html`, digite seu e-mail e clique em **Entrar sem senha (link por e-mail)**.
+2. Abra o e-mail **no mesmo aparelho** e clique no link. Você volta logado e fica logado nesse navegador até clicar em **Sair**.
+3. Na área da família, clique em **Definir senha** (embaixo da lista) e crie uma senha de pelo menos 6 caracteres.
+
+**Depois disso:** em qualquer aparelho, basta digitar o e-mail e a senha e clicar em **Entrar**. Não depende de e-mail, então funciona até na TV.
+
+O plano gratuito do Supabase envia poucos e-mails por hora (cerca de 2 a 4). Se aparecer "Muitos e-mails enviados", espere um pouco ou entre com a senha. Para um limite maior, configure um SMTP próprio em *Authentication > Emails > SMTP Settings*.
+
+A senha só abre o correio para os e-mails da tabela `familia`. Qualquer outra conta continua sem acesso às mensagens.
+
+## Abrir na TV
+
+1. No navegador da Smart TV, abra `https://SEU-USUARIO.github.io/SEU-REPOSITORIO/familia.html`.
+2. Entre com e-mail e senha (veja acima). A TV fica logada e, nas próximas vezes, abre direto no correio.
+3. Use o controle remoto:
+   - **setas**: andam pelos botões (o selecionado ganha um brilho dourado);
+   - **OK**: aperta o botão selecionado;
+   - com a **carta** selecionada: **← →** trocam de mensagem e **↑ ↓** rolam o texto;
+   - **Voltar**: fecha janelas e a lista lateral;
+   - botões de **canal** ou **avançar/voltar faixa** também trocam de mensagem.
+
+O **modo TV** (letras maiores e margem de segurança nas bordas) liga sozinho nos navegadores de Smart TV. Se não ligar, abra uma vez `familia.html?tv=1`; para desligar, `familia.html?tv=0`. A escolha fica salva no aparelho. Com o correio aberto, a tela também não entra em descanso.
 
 ## Personalizar
 

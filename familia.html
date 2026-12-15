@@ -37,12 +37,16 @@
     <div class="pergaminho portao">
       <p class="sobretitulo">Área da família</p>
       <h1>Correio de Natal</h1>
-      <p>Digite o e-mail autorizado. Vamos enviar um link mágico para você entrar e ler as mensagens da Família
-        <span data-familia>Gonçalves</span>.</p>
-      <form id="entrar-form" class="entrar-form">
-        <input id="email" type="email" required autocomplete="email" placeholder="seu@email.com" aria-label="Seu e-mail">
-        <button id="entrar" class="botao-magico" type="submit">Enviar link</button>
+      <p>Entre com o e-mail autorizado para ler as mensagens da Família <span data-familia>Gonçalves</span>.</p>
+      <form id="entrar-form" class="entrar-form" novalidate>
+        <input id="email" type="email" autocomplete="username" inputmode="email" placeholder="seu@email.com"
+          aria-label="Seu e-mail">
+        <input id="senha" type="password" autocomplete="current-password" placeholder="sua senha"
+          aria-label="Sua senha">
+        <button id="entrar" class="botao-magico" type="submit">Entrar</button>
+        <button id="enviar-link" class="botao-fantasma escuro" type="button">Entrar sem senha (link por e-mail)</button>
       </form>
+      <p class="portao-dica">Ainda não tem senha? Entre pelo link por e-mail e depois use <b>Definir senha</b>.</p>
       <p id="portao-ok" class="portao-ok" role="status" hidden></p>
       <p id="portao-erro" class="erro" role="alert" hidden></p>
       <button id="portao-sair" class="botao-fantasma escuro" type="button" hidden>Usar outra conta</button>
@@ -74,6 +78,7 @@
       <ul id="lista" class="lista"></ul>
       <footer class="lateral-rodape">
         <span id="usuario" class="usuario"></span>
+        <button id="abrir-senha" class="botao-fantasma pequeno" type="button">Definir senha</button>
         <button id="sair" class="botao-fantasma pequeno" type="button">Sair</button>
       </footer>
     </aside>
@@ -88,7 +93,7 @@
       </div>
 
       <div class="leitor-palco" id="palco">
-        <article id="carta" class="pergaminho carta-lida" hidden>
+        <article id="carta" class="pergaminho carta-lida" tabindex="0" aria-label="Mensagem" hidden>
           <span id="selo-lida" class="selo-lida" hidden>Lida</span>
           <header>
             <p class="de">De <strong id="c-nome"></strong></p>
@@ -114,6 +119,24 @@
     </main>
   </div>
 
+  <!-- definir senha -->
+  <div id="senha-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="senha-titulo">
+    <form id="senha-form" class="pergaminho portao senha-form" novalidate>
+      <button id="senha-fechar" class="fechar" type="button" aria-label="Fechar">×</button>
+      <p class="sobretitulo">Sua conta</p>
+      <h2 id="senha-titulo">Definir senha</h2>
+      <p>Com a senha, dá para entrar em qualquer aparelho (inclusive na TV) só com e-mail e senha.</p>
+      <div class="entrar-form">
+        <input id="senha-nova" type="password" autocomplete="new-password" placeholder="nova senha"
+          aria-label="Nova senha" minlength="6">
+        <input id="senha-repete" type="password" autocomplete="new-password" placeholder="repita a senha"
+          aria-label="Repita a senha" minlength="6">
+        <button id="senha-salvar" class="botao-magico" type="submit">Salvar senha</button>
+      </div>
+      <p id="senha-erro" class="erro" role="alert" hidden></p>
+    </form>
+  </div>
+
   <p id="aviso-demo" class="aviso-demo" hidden>
     Modo demonstração: mostrando as mensagens enviadas neste navegador.
   </p>
@@ -126,6 +149,7 @@
   <script src="js/ceu.js"></script>
   <script src="js/magia.js"></script>
   <script src="js/dados.js"></script>
+  <script src="js/tv.js"></script>
   <script src="js/familia.js"></script>
 </body>
 

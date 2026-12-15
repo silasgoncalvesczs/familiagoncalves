@@ -338,9 +338,20 @@ body.pagina-familia {
   z-index: 1;
   width: min(680px, 100%);
   max-height: 100%;
-  overflow: auto;
+  /* o papel fica parado; só o texto rola por dentro dele */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   padding: 44px 48px 40px;
+}
+
+.carta-lida .texto-carta {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   scrollbar-width: thin;
+  scrollbar-color: rgba(107, 82, 50, .45) transparent;
 }
 
 .carta-lida .de {
@@ -432,5 +443,184 @@ body.pagina-familia {
     max-width: 38vw;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+}
+
+/* ---------- login com senha ---------- */
+.portao-dica {
+  font: italic 500 16px/1.4 var(--f-texto);
+  color: var(--tinta-suave);
+}
+
+.entrar-form .botao-fantasma.escuro {
+  font-size: 11px;
+  letter-spacing: .08em;
+}
+
+.senha-form {
+  margin: 0;
+  width: min(460px, 100%);
+}
+
+.senha-form h2 {
+  margin: 0;
+  font: 400 30px/1.1 var(--f-titulo);
+  color: var(--vinho);
+}
+
+.senha-form .erro {
+  margin: 0;
+}
+
+.lateral-rodape .usuario {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- foco visível (teclado e controle remoto) ---------- */
+.pagina-familia :focus-visible {
+  outline: 3px solid var(--ouro-claro);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 7px rgba(232, 200, 114, .25), 0 0 34px rgba(232, 200, 114, .55);
+}
+
+.pagina-familia .pergaminho :focus-visible {
+  outline-color: var(--vinho);
+  box-shadow: 0 0 0 7px rgba(158, 27, 44, .15);
+}
+
+.pagina-familia .item:focus-visible {
+  outline-offset: 1px;
+  background: rgba(232, 200, 114, .2);
+}
+
+/* a carta em foco ganha um brilho dourado em volta, sem contorno */
+.pagina-familia .carta-lida:focus-visible {
+  outline: none;
+  box-shadow: none;
+  filter: drop-shadow(0 0 16px rgba(232, 200, 114, .75));
+}
+
+/* ---------- modo TV (familia.html?tv=1, ou automático na Smart TV) ---------- */
+.modo-tv .salao {
+  /* margem de segurança: algumas TVs cortam as bordas da imagem */
+  padding: 3vh 3vw;
+}
+
+@media (min-width: 861px) {
+  .modo-tv .salao {
+    grid-template-columns: minmax(300px, 26vw) 1fr;
+  }
+}
+
+.modo-tv .lateral {
+  border: 1px solid var(--linha);
+  border-radius: 16px;
+}
+
+.modo-tv .lateral-topo h1 {
+  font-size: 30px;
+}
+
+.modo-tv .resumo,
+.modo-tv .item-trecho {
+  font-size: 20px;
+}
+
+.modo-tv .filtros button {
+  padding: 12px 4px;
+  font-size: 14px;
+}
+
+.modo-tv .item {
+  padding: 14px 16px 14px 28px;
+}
+
+.modo-tv .item::before {
+  top: 21px;
+}
+
+.modo-tv .item-topo strong {
+  font-size: 18px;
+}
+
+.modo-tv .item-topo time {
+  font-size: 16px;
+}
+
+.modo-tv .carta-lida {
+  width: min(980px, 100%);
+  padding: 56px 64px 50px;
+}
+
+.modo-tv .carta-lida .de {
+  font-size: 24px;
+}
+
+.modo-tv .carta-lida time {
+  font-size: 20px;
+}
+
+.modo-tv .texto-carta {
+  font-size: 32px;
+  line-height: 1.5;
+}
+
+.modo-tv .faixa {
+  font-size: 20px;
+}
+
+.modo-tv .icone {
+  width: 52px;
+  height: 52px;
+  font-size: 24px;
+}
+
+.modo-tv .icone.grande {
+  width: 68px;
+  height: 68px;
+  font-size: 40px;
+}
+
+.modo-tv .posicao {
+  font-size: 18px;
+}
+
+.modo-tv .controles {
+  gap: 20px;
+  padding-bottom: 10px;
+}
+
+.modo-tv .controles .botao-magico {
+  padding: 17px 34px 16px;
+  font-size: 17px;
+}
+
+.modo-tv .botao-fantasma.pequeno {
+  padding: 11px 18px 10px;
+  font-size: 14px;
+}
+
+.modo-tv .portao,
+.modo-tv .senha-form {
+  width: min(620px, 100%);
+}
+
+.modo-tv .entrar-form input {
+  font-size: 28px;
+}
+
+.modo-tv .aviso {
+  font-size: 22px;
+}
+
+/* TV com tela "pequena" em pixels de CSS (ex.: 960×540) */
+@media (max-width: 1100px) {
+  .modo-tv .texto-carta {
+    font-size: 24px;
+  }
+
+  .modo-tv .carta-lida {
+    padding: 40px 44px 36px;
   }
 }

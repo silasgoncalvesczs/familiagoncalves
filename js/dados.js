@@ -163,6 +163,17 @@
     if (error) throw error;
   }
 
+  async function entrarComSenha(email, senha) {
+    if (modo === "demo") return;
+    const { error } = await sb.auth.signInWithPassword({ email, password: senha });
+    if (error) throw error;
+  }
+  // define (ou troca) a senha da conta logada; depois dá para entrar só com e-mail e senha
+  async function definirSenha(senha) {
+    if (modo === "demo") return;
+    const { error } = await sb.auth.updateUser({ password: senha });
+    if (error) throw error;
+  }
   function sair() { return modo === "demo" ? Promise.resolve() : sb.auth.signOut(); }
 
   /**
@@ -239,7 +250,7 @@
   }
 
   window.Dados = {
-    iniciar, enviar, minhas, aoMudarUsuario, entrar, sair, ouvirTodas, marcarLida, apagar,
+    iniciar, enviar, minhas, aoMudarUsuario, entrar, entrarComSenha, definirSenha, sair, ouvirTodas, marcarLida, apagar,
     get modo() { return modo; },
     limites,
   };

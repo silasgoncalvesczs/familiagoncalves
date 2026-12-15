@@ -16,11 +16,12 @@ Funciona como site estático no GitHub Pages, com banco gratuito no Supabase. N�
 - Vê somente as cartas que ele mesmo enviou, e se a família já leu cada uma.
 
 **Para a família (`familia.html`)**
-- Entra por link mágico enviado ao e-mail, sem senha. Só os e-mails cadastrados conseguem ler.
+- Entra com e-mail e senha, ou por link mágico enviado ao e-mail. Só os e-mails cadastrados conseguem ler.
 - Lê todas as cartas. A cada troca de carta há uma transição mágica e toca uma música natalina diferente.
 - Marca cartas como lidas ou não lidas, filtra a lista, relê e apaga.
 - Recebe as cartas novas na hora, em tempo real.
 - Atalhos: `←` `→` navegam, `L` marca como lida, `M` liga ou desliga o som.
+- Funciona na **Smart TV** só com o controle remoto: as setas andam pelos botões, OK confirma, e o modo TV aumenta as letras.
 
 ---
 
@@ -82,6 +83,7 @@ js/
   dados.js        Supabase / modo demonstração
   envio.js        lógica da página pública
   familia.js      lógica da área da família
+  tv.js           controle remoto (setas + OK) e modo TV
 supabase.sql      tabelas, permissões e regras de segurança
 ```
 
