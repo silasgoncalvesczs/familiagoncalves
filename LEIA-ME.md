@@ -47,8 +47,8 @@ No VS Code, instale a extensão **Live Preview** (Microsoft), clique com o botã
 3. **Login dos visitantes:** *Authentication > Sign In / Providers* (ou *Settings*). Ative **Allow anonymous sign-ins**. A pessoa que envia não precisa criar conta.
 4. **Login da família:** o provedor **Email** já vem ativado. É ele que envia o link mágico.
 5. **Endereço do site:** *Authentication > URL Configuration*:
-   - **Site URL:** `https://SEU-USUARIO.github.io/natal-goncalves/`
-   - **Redirect URLs:** adicione `https://SEU-USUARIO.github.io/natal-goncalves/familia.html`. Para testar no computador, adicione também o endereço do Live Preview, por exemplo `http://127.0.0.1:3000/familia.html`.
+   - **Site URL:** `https://silasgoncalvesczs.github.io/familiagoncalves/`
+   - **Redirect URLs:** adicione `https://silasgoncalvesczs.github.io/familiagoncalves/familia.html`. Para testar no computador, adicione também o endereço do Live Preview, por exemplo `http://127.0.0.1:3000/familia.html`.
 6. **Chaves:** *Project Settings > API* (ou *Data API / API Keys*). Copie a **Project URL** e a chave **anon / publishable** para `js/config.js`, no campo `supabase`.
 
 > A chave `anon` pode ficar pública no código. Quem protege as mensagens são as regras (RLS) criadas pelo `supabase.sql`. **Nunca** coloque a chave `service_role` / `secret` no site.

@@ -11,8 +11,8 @@ window.NATAL = {
   // Enquanto url estiver vazio, o site roda em MODO DEMONSTRAÇÃO:
   // as mensagens ficam só no navegador, bom para testar no seu computador.
   supabase: {
-    url: "",       // ex.: "https://abcdefgh.supabase.co"
-    chaveAnon: "", // a chave "anon" / "publishable" (pode ficar pública; quem protege é o supabase.sql)
+    url: "https://onevyressaibkktbsemw.supabase.co",       // ex.: "https://abcdefgh.supabase.co"
+    chaveAnon: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uZXZ5cmVzc2FpYmtrdGJzZW13Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNDc4OTYsImV4cCI6MjExMjkyMzg5Nn0.d-sbk65Ucyi9-QUdXrM_L6k3ALZF8Tj8ehR-YyD1lds", // a chave "anon" / "publishable" (pode ficar pública; quem protege é o supabase.sql)
   },
 
   // Tamanho máximo dos campos (mantenha igual ao supabase.sql)
