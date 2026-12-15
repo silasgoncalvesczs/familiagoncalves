@@ -25,7 +25,7 @@ create table if not exists public.familia (
 
 -- >>> TROQUE pelo seu e-mail (e acrescente outros familiares, se quiser) <<<
 insert into public.familia (email) values
-  ('silassilvaczs@hotmail.com')
+  ('seu.email@exemplo.com')
   -- , ('outro.familiar@gmail.com')
 on conflict do nothing;
 
