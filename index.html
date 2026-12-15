@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Feliz Natal · Família Gonçalves</title>
+  <meta name="description" content="Deixe uma mensagem de Natal para a Família Gonçalves.">
+  <meta property="og:title" content="Correio de Natal · Família Gonçalves">
+  <meta property="og:description" content="Escreva uma mensagem. Ela será selada e entregue só para nós.">
+  <meta name="theme-color" content="#070b22">
+  <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IM+Fell+English:ital@0;1&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/magia.css">
+  <link rel="stylesheet" href="css/envio.css">
+</head>
+
+<body class="pagina-envio">
+  <!-- borda irregular do pergaminho -->
+  <svg class="defs" aria-hidden="true">
+    <filter id="borda-papel">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" />
+      <feDisplacementMap in="SourceGraphic" scale="9" />
+    </filter>
+  </svg>
+
+  <canvas id="ceu" aria-hidden="true"></canvas>
+
+  <main class="palco">
+    <header class="cabecalho">
+      <p class="sobretitulo">Correio de Natal · <span data-ano></span></p>
+      <h1>Família <span data-familia>Gonçalves</span></h1>
+      <p class="subtitulo">Escreva uma mensagem. Ela será selada e entregue só para nós.</p>
+    </header>
+
+    <form id="carta" class="pergaminho carta" novalidate>
+      <label class="campo">
+        <span>Seu nome</span>
+        <input id="nome" name="nome" type="text" maxlength="60" autocomplete="name" required
+          placeholder="Como devemos chamar você?">
+      </label>
+      <label class="campo">
+        <span>Sua mensagem</span>
+        <textarea id="texto" name="texto" rows="7" maxlength="1000" required
+          placeholder="Querida família Gonçalves…"></textarea>
+      </label>
+      <div class="carta-rodape">
+        <span id="contador" class="contador">0 / 1000</span>
+        <button id="enviar" class="botao-magico" type="submit">Selar e enviar</button>
+      </div>
+      <p id="erro" class="erro" role="alert" hidden></p>
+    </form>
+
+    <section id="minhas" class="minhas" hidden aria-labelledby="minhas-titulo">
+      <h2 id="minhas-titulo">Suas mensagens</h2>
+      <p class="nota">Só você vê esta lista, e só neste aparelho.</p>
+      <ul id="minhas-lista" class="minhas-lista"></ul>
+    </section>
+  </main>
+
+  <!-- cerimônia de envio -->
+  <div id="ritual" class="ritual" hidden>
+    <div class="ritual-palco">
+      <div class="pergaminho-enrolado" id="rolo">
+        <span class="selo" id="selo"><span data-inicial>G</span></span>
+      </div>
+    </div>
+    <div class="ritual-final" id="ritual-final" hidden>
+      <p class="sobretitulo">Selada com magia</p>
+      <h2>Mensagem entregue!</h2>
+      <p>A Família <span data-familia>Gonçalves</span> vai ler com muito carinho.<br>Feliz Natal!</p>
+      <div class="acoes">
+        <button id="ver-minha" class="botao-fantasma" type="button">Ler o que escrevi</button>
+        <button id="outra" class="botao-magico" type="button">Escrever outra</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- releitura da própria mensagem -->
+  <div id="leitura" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="leitura-nome">
+    <article class="pergaminho carta-lida">
+      <button id="leitura-fechar" class="fechar" type="button" aria-label="Fechar">×</button>
+      <header>
+        <p class="de">De <strong id="leitura-nome"></strong></p>
+        <time id="leitura-data"></time>
+      </header>
+      <div id="leitura-texto" class="texto-carta"></div>
+      <p id="leitura-status" class="status-carta"></p>
+    </article>
+  </div>
+
+  <p id="aviso-demo" class="aviso-demo" hidden>
+    Modo demonstração: as mensagens ficam só neste navegador. Configure o Supabase em <code>js/config.js</code>.
+  </p>
+
+  <canvas id="faiscas" aria-hidden="true"></canvas>
+
+  <script src="js/config.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/musica.js"></script>
+  <script src="js/ceu.js"></script>
+  <script src="js/magia.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/envio.js"></script>
+</body>
+
+</html>
